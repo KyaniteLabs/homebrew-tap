@@ -1,11 +1,25 @@
 # KyaniteLabs Homebrew Tap
 
-Official Homebrew tap for [SandRunes](https://github.com/KyaniteLabs/SandRunes), a cross-vendor local LLM inference engine.
+Official Homebrew tap for KyaniteLabs tools:
 
-## Install
+- **Kinocut** — Guardrailed local video editing CLI and MCP server for AI agents
+- **SandRunes** — Cross-vendor local LLM inference engine
+
+## Install Kinocut
+
+```bash
+brew install kyanitelabs/tap/kinocut
+kino doctor
+```
+
+Current Kinocut formula version: `2.6.0` (depends on `ffmpeg` and `uv`; invokes `uvx --from kinocut==2.6.0`).
+
+## Install SandRunes
 
 ```bash
 brew install kyanitelabs/tap/sandrunes
+sandrunes --help
+sandrunes doctor
 ```
 
 On Linux hosts with NVIDIA GPUs, use the one-line installer instead so you get the CUDA archive rather than Vulkan:
@@ -14,16 +28,7 @@ On Linux hosts with NVIDIA GPUs, use the one-line installer instead so you get t
 curl -fsSL https://raw.githubusercontent.com/KyaniteLabs/SandRunes/main/tools/sandrune/packaging/install.sh | sh
 ```
 
-Verify the installation:
-
-```bash
-sandrunes --help
-sandrunes doctor
-```
-
-## Release
-
-Current formula version: `v0.10.3`
+Current SandRunes formula version: `v0.10.3`
 
 Release artifacts and checksums:
 https://github.com/KyaniteLabs/SandRunes/releases/tag/v0.10.3
