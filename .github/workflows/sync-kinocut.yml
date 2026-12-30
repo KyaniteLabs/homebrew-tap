@@ -1,0 +1,49 @@
+name: Sync Kinocut formula from PyPI
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional exact Kinocut version (X.Y.Z); leave blank for latest stable on PyPI"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-kinocut
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Sync Formula/kinocut.rb and README.md
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: python3 scripts/sync_kinocut_formula.py
+      - name: Check Ruby syntax
+        run: ruby -c Formula/kinocut.rb
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet Formula/kinocut.rb README.md; then
+            echo "Formula/kinocut.rb already up to date"
+            exit 0
+          fi
+          version="$(python3 -c 'import re,pathlib; m=re.search(r"Current Kinocut formula version: `([^`]+)`", pathlib.Path("README.md").read_text()); print(m.group(1) if m else "unknown")')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/kinocut.rb README.md
+          git commit -m "chore(kinocut): bump formula to ${version}"
+          git push origin HEAD:main
