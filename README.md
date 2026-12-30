@@ -12,7 +12,7 @@ brew install kyanitelabs/tap/kinocut
 kino doctor
 ```
 
-Current Kinocut formula version: `2.6.0` (depends on `ffmpeg` and `uv`; invokes `uvx --from kinocut==2.6.0`).
+Current Kinocut formula version: `2.6.1` (depends on `ffmpeg` and `uv`; invokes `uvx --from kinocut==2.6.1`).
 
 `Formula/kinocut.rb` syncs automatically from PyPI via `.github/workflows/sync-kinocut.yml`.
 

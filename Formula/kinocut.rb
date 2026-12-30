@@ -1,8 +1,8 @@
 class Kinocut < Formula
   desc "Guardrailed local video editing CLI and MCP server for AI agents"
   homepage "https://kinocut.dev/"
-  url "https://files.pythonhosted.org/packages/4a/63/eb1ed11f6b2e6465031cdea4e73b58e77e1edc62faa3437160257511ac70/kinocut-2.6.0.tar.gz"
-  sha256 "d2fe69553429f08b8fdd18acce0682664cf8183a8c1a565c0f4e553b5aa7a097"
+  url "https://files.pythonhosted.org/packages/29/2b/4fecc2c4b8aa8d13a02a849a55bf92fdec43ab81af29e25dbbd5ac3acdc3/kinocut-2.6.1.tar.gz"
+  sha256 "7aa93b8ff194e9c541685ebe089e325733204fe4563fe1c3ce68e6950626d11a"
   license "Apache-2.0"
 
   depends_on "ffmpeg"
